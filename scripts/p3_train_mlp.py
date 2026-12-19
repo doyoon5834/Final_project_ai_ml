@@ -1,9 +1,8 @@
 
 from pathlib import Path
-import csv              # [ADDED]
-import json             # [ADDED]
-import time             # [ADDED]
-
+import csv
+import json
+import time
 import numpy as np
 import torch
 import torch.nn as nn
@@ -12,24 +11,19 @@ from torch.utils.data import TensorDataset, DataLoader
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "dataset"
 MODEL_DIR = ROOT / "checkpoints"
-RESULT_DIR = ROOT / "results"                      # [ADDED]
+RESULT_DIR = ROOT / "results"
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
-RESULT_DIR.mkdir(parents=True, exist_ok=True)      # [ADDED]
+RESULT_DIR.mkdir(parents=True, exist_ok=True)
 
 BATCH_SIZE = 16
 EPOCHS = 30
 LEARNING_RATE = 0.001
-
-# ===================== [ADDED] 실험 설정 =====================
-# 한 번 실행 = 한 실험. 바꾼 것 하나만 바꾸고, NOTE 에 "진단 -> 바꾼 것" 을 적어 두면
-# results/experiments.csv 에 그대로 기록되어 보고서의 실험 표를 만들 수 있습니다.
-MODEL = "mlp"             # "mlp"(제공된 베이스라인) | "gru" | "cnn"
+MODEL = "mlp"
 WEIGHT_DECAY = 0.0
-USE_CLASS_WEIGHTS = False  # True 면 학습 윈도우 수가 적은 클래스에 가중치를 더 줌
+USE_CLASS_WEIGHTS = True
 SEED = 42
-RUN_NAME = ""             # 비우면 자동: <MODEL>_<VARIANT>[_cw]. 실험마다 다르게 쓰면 결과가 덮어써지지 않음
-NOTE = "baseline"         # 예: "baseline" / "val loss 가 올라감(과적합) -> GRU 로 변경"
-# =============================================================
+RUN_NAME = ""
+NOTE = "baseline"
 
 # TODO (Optional):
 # Design a domain-specific model for your motion classification task.
@@ -49,8 +43,6 @@ class ActionMLP(nn.Module):
     def forward(self, x):
         return self.network(x)
 
-
-# ===================== [ADDED] 비교용 모델 =====================
 class ActionGRU(nn.Module):
     """프레임 순서를 직접 다루는 모델: (B, T, 99) -> GRU -> 마지막 은닉 상태 -> 분류"""
     def __init__(self, input_dim=99, hidden=128, num_classes=3):
@@ -59,7 +51,7 @@ class ActionGRU(nn.Module):
         self.head = nn.Sequential(nn.Dropout(0.3), nn.Linear(hidden, num_classes))
 
     def forward(self, x):
-        _, h = self.gru(x)          # h: (1, B, hidden)
+        _, h = self.gru(x)
         return self.head(h[-1])
 
 
@@ -124,12 +116,11 @@ def log_experiment(row):
         if new:
             w.writeheader()
         w.writerow(row)
-# ==============================================================
 
 
 def main():
     torch.manual_seed(SEED)
-    np.random.seed(SEED)                           # [MODIFIED] 42 고정 -> SEED
+    np.random.seed(SEED)
 
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
@@ -142,21 +133,20 @@ def main():
     X_val = np.load(DATA_DIR / "X_val.npy")
     y_val = np.load(DATA_DIR / "y_val.npy")
 
-    # [ADDED] p2 가 저장한 메타 정보 (전처리 종류, 윈도우 길이, 클래스)
     meta = {}
     if (DATA_DIR / "meta.json").exists():
         with open(DATA_DIR / "meta.json", "r", encoding="utf-8") as f:
             meta = json.load(f)
     with open(DATA_DIR / "labels.json", "r", encoding="utf-8") as f:
         labels = json.load(f)
-    num_classes = len(labels)                      # [ADDED] 클래스 수는 labels.json 에서
+    num_classes = len(labels)
     variant = meta.get("variant", "unknown")
     seq_length = X_train.shape[1]
-    normalize = meta.get("normalize", "none")                               # [ADDED] "none" | "scale" | "yaw+scale"
+    normalize = meta.get("normalize", "none")
     if normalize is True: normalize = "yaw+scale"
     if normalize in (False, None): normalize = "none"
     _nt = {"none": "", "scale": "_scale", "yaw+scale": "_yawscale"}[normalize]
-    _aug = meta.get("aug_speeds", [1.0])                                   # [ADDED]
+    _aug = meta.get("aug_speeds", [1.0])
     _at = "_spd" if len(_aug) > 1 else ""
     tag = RUN_NAME or f"{MODEL}_{variant}" + _nt + _at + ("_cw" if USE_CLASS_WEIGHTS else "")
     print(f"Run: {tag} | classes={labels} | input={X_train.shape[1:]} | note={NOTE}")
@@ -178,9 +168,7 @@ def main():
     )
 
     # Create model
-    model = build_model(MODEL, seq_length, num_classes).to(device)    # [MODIFIED] ActionMLP(num_classes=3) 고정 -> build_model
-
-    # [ADDED] 클래스 불균형 보정 (선택)
+    model = build_model(MODEL, seq_length, num_classes).to(device)
     weight = None
     if USE_CLASS_WEIGHTS:
         counts = np.bincount(y_train, minlength=num_classes).astype(np.float32)
@@ -190,17 +178,16 @@ def main():
     optimizer = torch.optim.Adam(
         model.parameters(),
         lr=LEARNING_RATE,
-        weight_decay=WEIGHT_DECAY                  # [ADDED]
+        weight_decay=WEIGHT_DECAY
     )
 
     best_val_acc = -1.0
-    best_val_loss = float("inf")                   # [ADDED]
-    best_epoch, best_train_acc = 0, 0.0            # [ADDED]
-    history = []                                   # [ADDED]
+    best_val_loss = float("inf")
+    best_epoch, best_train_acc = 0, 0.0
+    history = []
 
     for epoch in range(EPOCHS):
 
-        # Training
         model.train()
         train_loss = 0.0
         train_correct = 0
@@ -221,7 +208,6 @@ def main():
                 logits.argmax(dim=1) == y
             ).sum().item()
 
-        # Validation
         model.eval()
         val_loss = 0.0
         val_correct = 0
@@ -251,9 +237,8 @@ def main():
             f"Val Loss: {val_loss:.4f} | "
             f"Val Acc: {val_acc:.3f}"
         )
-        history.append([epoch + 1, train_loss, train_acc, val_loss, val_acc])     # [ADDED]
+        history.append([epoch + 1, train_loss, train_acc, val_loss, val_acc])
 
-        # [MODIFIED] 검증 정확도가 같으면 검증 loss 가 낮은 쪽을 best 로 (검증 셋이 작아 동점이 잦음)
         if val_acc > best_val_acc or (val_acc == best_val_acc and val_loss < best_val_loss):
             best_val_acc = val_acc
             best_val_loss = val_loss
@@ -261,13 +246,12 @@ def main():
 
             torch.save(
                 model.state_dict(),
-                MODEL_DIR / f"best_{tag}.pth"      # [MODIFIED] best_mlp.pth -> best_<tag>.pth
+                MODEL_DIR / f"best_{tag}.pth" 
             )
 
     print("\nTraining completed.")
     print(f"Best validation accuracy: {best_val_acc:.3f} (epoch {best_epoch})")
 
-    # ===================== [ADDED] 기록 =====================
     cfg = dict(tag=tag, model=MODEL, variant=variant, normalize=normalize, seq_length=seq_length,
                stride=meta.get("stride"), classes=labels, epochs=EPOCHS, lr=LEARNING_RATE,
                batch_size=BATCH_SIZE, weight_decay=WEIGHT_DECAY, class_weights=USE_CLASS_WEIGHTS,
@@ -275,7 +259,7 @@ def main():
                best_val_loss=round(best_val_loss, 4), note=NOTE)
     with open(MODEL_DIR / f"best_{tag}.json", "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
-    with open(MODEL_DIR / "last_run.json", "w", encoding="utf-8") as f:   # p4 가 가장 최근 실행을 찾는 용도
+    with open(MODEL_DIR / "last_run.json", "w", encoding="utf-8") as f:
         json.dump({"tag": tag}, f)
     save_curve(history, tag)
     log_experiment(dict(
@@ -286,8 +270,6 @@ def main():
         best_epoch=best_epoch, train_acc_at_best=round(best_train_acc, 4),
         best_val_acc=round(best_val_acc, 4), best_val_loss=round(best_val_loss, 4), note=NOTE))
     print(f"기록 -> {RESULT_DIR / 'experiments.csv'}, 곡선 -> {RESULT_DIR / ('curve_' + tag + '.png')}")
-    # =========================================================
-
-
+ 
 if __name__ == "__main__":
     main()

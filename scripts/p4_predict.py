@@ -28,7 +28,7 @@ SUMMARY_CSV = ROOT / "data" / "dataset_summary.csv"
 LABEL_PATH = ROOT / "data" / "dataset" / "labels.json"
 RESULT_DIR.mkdir(parents=True, exist_ok=True)
 
-MODE = "video"
+MODE = "eval"
 RUN_TAG = "mlp_improved_scale_cw" 
 INPUT_PATH = None
 EVAL_STRIDE = None
