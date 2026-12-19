@@ -1,0 +1,53 @@
+{
+  "variant": "improved",
+  "normalize": "scale",
+  "aug_speeds": [
+    1.0
+  ],
+  "seq_length": 30,
+  "stride": 15,
+  "val_ratio": 0.2,
+  "seed": 42,
+  "classes": {
+    "guard": 0,
+    "kick": 1,
+    "punch": 2
+  },
+  "n_train_windows": 329,
+  "n_val_windows": 71,
+  "split": {
+    "guard": {
+      "train": [
+        "guard_train_03.npy",
+        "guard_train_04.npy",
+        "guard_train_02.npy",
+        "guard_train_01.npy"
+      ],
+      "val": [
+        "guard_train_05.npy"
+      ]
+    },
+    "kick": {
+      "train": [
+        "kick_train_01.npy",
+        "kick_train_02.npy",
+        "kick_train_03.npy",
+        "kick_train_05.npy"
+      ],
+      "val": [
+        "kick_train_04.npy"
+      ]
+    },
+    "punch": {
+      "train": [
+        "punch_train_05.npy",
+        "punch_train_01.npy",
+        "punch_train_02.npy",
+        "punch_train_04.npy"
+      ],
+      "val": [
+        "punch_train_03.npy"
+      ]
+    }
+  }
+}

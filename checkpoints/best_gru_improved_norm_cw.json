@@ -1,0 +1,23 @@
+{
+  "tag": "gru_improved_norm_cw",
+  "model": "gru",
+  "variant": "improved",
+  "normalize": true,
+  "seq_length": 30,
+  "stride": 15,
+  "classes": {
+    "guard": 0,
+    "kick": 1,
+    "punch": 2
+  },
+  "epochs": 30,
+  "lr": 0.001,
+  "batch_size": 16,
+  "weight_decay": 0.0,
+  "class_weights": true,
+  "seed": 42,
+  "best_epoch": 29,
+  "best_val_acc": 0.5493,
+  "best_val_loss": 2.398,
+  "note": "baseline"
+}

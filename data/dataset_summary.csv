@@ -1,0 +1,23 @@
+﻿name,split,class,source,title,author,start,end,note,fps,frames_read,frames_detected,detect_rate,mean_visibility,keypoints
+punch_train_01,train,punch,https://youtube.com/shorts/hJ5Qe-enOTc?si=JXPtcLxPLxsFcnTm,복싱의 올바른 기본 펀치 기술,숏복서,,,,30.0,220,220,1.0,0.645,data\raw_keypoints\punch\punch_train_01.npz
+punch_train_02,train,punch,https://youtube.com/shorts/cKbmzrNgkeA?si=oukOsJen4lPS8AXo,강력한 펀치의 원리 #복싱,주먹배송,,,,30.0,257,257,1.0,0.835,data\raw_keypoints\punch\punch_train_02.npz
+punch_train_03,train,punch,https://youtube.com/shorts/-8JT8sOreSk?si=JswNAbzv4T54_kjg,강한 펀치일수록 짧게 쳐야 하는 이유 #복싱,낭만복싱,,,,60.0,770,769,0.999,0.622,data\raw_keypoints\punch\punch_train_03.npz
+punch_train_04,train,punch,https://youtube.com/shorts/7qRzz4LDsEg?si=IpXHu69ka2v8QevC,복싱🥊펀치는 몸으로 내야됩니다💪 팔만쓰는 펀치보다 훨씬 강력합니다😈#복싱 #샌드백 #아쿠아백 #복싱기술 #파워펀치 #권투 #boxing #링사이드코리아 #김간장,리복싱_링사이드코리아_김간장입니다,,,,30.0,1112,1112,1.0,0.847,data\raw_keypoints\punch\punch_train_04.npz
+punch_train_05,train,punch,https://youtube.com/shorts/xC-6AJ9uy7I?si=Ml17fWWeVXiY7KKK,프로 펀치 날리는 법,라운드 클럽 (ROUND CLUB),20.0,27.0,,29.97,210,210,1.0,0.699,data\raw_keypoints\punch\punch_train_05.npz
+kick_train_01,train,kick,https://youtube.com/shorts/XxKyKxPyLFY?si=RFIWGvUCnzl5GjRA,발차기 선 완전히 바꿔주는 비밀 3가지 #발차기 #태권도,30초고인물,0.0,3.0,,30.0,90,90,1.0,0.827,data\raw_keypoints\kick\kick_train_01.npz
+kick_train_02,train,kick,https://youtube.com/shorts/iiQfoZKIMro?si=0hZLCKUVUajxrSlR,태권도 선수가 알려주는 극강의 발차기 기술,텟카이,0.0,8.0,,30.0,240,239,0.996,0.851,data\raw_keypoints\kick\kick_train_02.npz
+kick_train_03,train,kick,https://youtube.com/shorts/l9W4jbxHy48?si=HHXPXPQ-trHTN_Df,발차기 잘하는 여자,그거아나?,,,,30.0,836,820,0.981,0.73,data\raw_keypoints\kick\kick_train_03.npz
+kick_train_04,train,kick,https://youtube.com/shorts/BT6bsc-Y3HM?si=1jfEhIiyVfWEbvSM,발차기 쎄지는 운동 3가지 #킥복싱 #mma #양주투혼정심관,양주투혼,10.0,13.0,,30.0,90,90,1.0,0.778,data\raw_keypoints\kick\kick_train_04.npz
+kick_train_05,train,kick,https://youtube.com/shorts/Y1KtynQ7orQ?si=YvGQ-D7dGxbYIvAR,앞차기를 정확하게 찰 수 있는 집중 수련방법!!😉 #태권도 #taekwondo #품새 #poomsae #frontkick #앞차기 #apchagi #kick,태강원태권도 TaekangwonTaekwondo,,,,30.0,1234,1226,0.994,0.753,data\raw_keypoints\kick\kick_train_05.npz
+guard_train_01,train,guard,https://youtube.com/shorts/23VLdEH9ugE?si=5O9q3BpnrPQ3DBDt,꼭 알아야할 복싱 가드 #복싱,벅시,,,,30.0,554,552,0.996,0.667,data\raw_keypoints\guard\guard_train_01.npz
+guard_train_02,train,guard,https://youtube.com/shorts/UF_0KCc9Cac?si=Xfmkn4zHKoCyGE51,어깨 팔꿈치 손 1자 완벽한 복싱 가드,강해지는 법,10.0,14.0,,30.0,120,120,1.0,0.697,data\raw_keypoints\guard\guard_train_02.npz
+guard_train_03,train,guard,https://youtube.com/shorts/yEdP1EqRNeA?si=2BtEU9tR-ADkB_NW,하이가드,라운드 클럽 (ROUND CLUB),8.0,11.0,,29.97,90,90,1.0,0.729,data\raw_keypoints\guard\guard_train_03.npz
+guard_train_04,train,guard,https://youtube.com/shorts/gkhig_d_zwM?si=GB6YyRxeQLLay60m,복싱 가드 하는방법,함파이터,1.0,9.0,,30.0,240,240,1.0,0.588,data\raw_keypoints\guard\guard_train_04.npz
+guard_train_05,train,guard,https://youtube.com/shorts/sApSzNYqMVg?si=Evo6ew_Ppx3j_VOm,How to actually use the High Guard in Boxing,Oliver Betts Boxing,,,,23.98,269,269,1.0,0.671,data\raw_keypoints\guard\guard_train_05.npz
+punch_test_01,test,punch,data\test_videos\punch\testpunch.mp4,,,,,,30.0,972,962,0.99,0.724,data\test_keypoints\punch\punch_test_01.npz
+punch_test_02,test,punch,data\test_videos\punch\testpunch2.mp4,,,,,,30.0,939,939,1.0,0.663,data\test_keypoints\punch\punch_test_02.npz
+kick_test_01,test,kick,data\test_videos\kick\testkick.mp4,,,,,,30.0,943,943,1.0,0.95,data\test_keypoints\kick\kick_test_01.npz
+kick_test_02,test,kick,data\test_videos\kick\testkick2.mp4,,,,,,30.0,885,835,0.944,0.75,data\test_keypoints\kick\kick_test_02.npz
+guard_test_01,test,guard,data\test_videos\guard\testguard.mp4,,,,,,30.0,918,918,1.0,0.785,data\test_keypoints\guard\guard_test_01.npz
+guard_test_02,test,guard,data\test_videos\guard\testguard2.mp4,,,,,,30.0,975,966,0.991,0.832,data\test_keypoints\guard\guard_test_02.npz
+guard_test_03,test,guard,data\test_videos\guard\testfakeguard.mp4,,,,,,30.0,828,828,1.0,0.682,data\test_keypoints\guard\guard_test_03.npz

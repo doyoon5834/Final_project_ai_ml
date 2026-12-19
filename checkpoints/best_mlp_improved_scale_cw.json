@@ -1,0 +1,23 @@
+{
+  "tag": "mlp_improved_scale_cw",
+  "model": "mlp",
+  "variant": "improved",
+  "normalize": "scale",
+  "seq_length": 30,
+  "stride": 15,
+  "classes": {
+    "guard": 0,
+    "kick": 1,
+    "punch": 2
+  },
+  "epochs": 30,
+  "lr": 0.001,
+  "batch_size": 16,
+  "weight_decay": 0.0,
+  "class_weights": true,
+  "seed": 42,
+  "best_epoch": 6,
+  "best_val_acc": 0.8028,
+  "best_val_loss": 0.7451,
+  "note": "baseline"
+}

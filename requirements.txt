@@ -1,0 +1,13 @@
+# Python 3.10 권장 (mediapipe==0.10.21 이 3.10 에서 검증됨)
+# torch 는 CUDA 환경에 맞게 https://pytorch.org 안내대로 설치해도 됩니다 (CPU 로도 실행 가능)
+torch>=2.0
+numpy
+scipy
+pandas
+matplotlib
+opencv-python==4.11.0.86
+mediapipe==0.10.21
+protobuf==4.25.3
+pytubefix==10.2.1
+tqdm==4.67.1
+viser

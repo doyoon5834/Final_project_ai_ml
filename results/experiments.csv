@@ -1,0 +1,13 @@
+﻿time,tag,model,variant,seq_length,stride,epochs,lr,weight_decay,class_weights,n_train,n_val,best_epoch,train_acc_at_best,best_val_acc,best_val_loss,note
+2026-12-11 22:20,mlp_improved,mlp,improved,30,15,30,0.001,0.0,False,329,71,11,0.9878,0.8028,0.7485,baseline
+2026-12-11 23:18,mlp_improved_norm_cw,mlp,improved,30,15,30,0.001,0.0,True,329,71,1,0.6565,0.2958,1.4784,baseline
+2026-12-11 23:19,mlp_improved_norm,mlp,improved,30,15,30,0.001,0.0,False,329,71,2,0.8815,0.2958,2.6219,baseline
+2026-12-11 23:20,mlp_improved_norm_cw,mlp,improved,30,15,30,0.001,0.0,True,329,71,1,0.6565,0.2958,1.4784,baseline
+2026-12-11 23:21,gru_improved_norm_cw,gru,improved,30,15,30,0.001,0.0,True,329,71,29,0.9605,0.5493,2.398,baseline
+2026-12-11 23:22,cnn_improved_norm_cw,cnn,improved,30,15,30,0.001,0.0,True,329,71,2,0.766,0.2958,2.4719,baseline
+2026-12-12 00:14,cnn_improved_norm_cw,cnn,improved,30,15,30,0.001,0.0,True,329,71,2,0.766,0.2958,2.4719,회전 정규화는 val 붕괴(각도가 클래스 단서) -> 크기만 정규화
+2026-12-12 00:17,mlp_improved_scale,mlp,improved,30,15,30,0.001,0.0,False,329,71,16,0.9818,0.8028,0.8097,baseline
+2026-12-12 00:22,mlp_improved_scale_cw,mlp,improved,30,15,30,0.001,0.0,True,329,71,6,0.9331,0.8028,0.7451,baseline
+2026-12-12 00:23,gru_improved_scale_cw,gru,improved,30,15,30,0.001,0.0,True,329,71,13,0.9848,0.8028,0.529,baseline
+2026-12-12 00:24,gru_raw_scale_cw,gru,raw,30,15,30,0.001,0.0,True,329,71,18,0.9939,0.8169,0.9847,baseline
+2026-12-12 00:33,mlp_improved_scale_spd_cw,mlp,improved,30,15,30,0.001,0.0,True,1478,71,11,0.9811,0.8169,0.9778,baseline

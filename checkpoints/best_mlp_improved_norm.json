@@ -1,0 +1,23 @@
+{
+  "tag": "mlp_improved_norm",
+  "model": "mlp",
+  "variant": "improved",
+  "normalize": true,
+  "seq_length": 30,
+  "stride": 15,
+  "classes": {
+    "guard": 0,
+    "kick": 1,
+    "punch": 2
+  },
+  "epochs": 30,
+  "lr": 0.001,
+  "batch_size": 16,
+  "weight_decay": 0.0,
+  "class_weights": false,
+  "seed": 42,
+  "best_epoch": 2,
+  "best_val_acc": 0.2958,
+  "best_val_loss": 2.6219,
+  "note": "baseline"
+}

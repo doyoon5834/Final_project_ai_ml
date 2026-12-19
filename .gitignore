@@ -1,0 +1,20 @@
+# 원본/데모 영상은 올리지 않습니다 (키포인트만 올림)
+*.mp4
+*.mov
+*.avi
+data/raw_videos/
+data/test_videos/
+results/demo.mp4
+*.zip
+
+# Python / 에디터
+__pycache__/
+*.pyc
+.vscode/
+.ipynb_checkpoints/
+
+# Unity 프로젝트 (이 레포에 포함하지 않음)
+Library/
+Temp/
+Logs/
+obj/

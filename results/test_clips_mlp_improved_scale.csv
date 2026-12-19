@@ -1,0 +1,8 @@
+﻿clip,true,pred,conf,window_acc,n_windows
+guard_test_01,guard,guard,0.704,0.933,60
+guard_test_02,guard,punch,0.504,0.524,63
+guard_test_03,guard,kick,0.454,0.352,54
+kick_test_01,kick,guard,0.803,0.066,61
+kick_test_02,kick,guard,0.442,0.111,54
+punch_test_01,punch,guard,0.767,0.048,63
+punch_test_02,punch,kick,0.537,0.213,61

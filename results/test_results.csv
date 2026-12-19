@@ -1,0 +1,12 @@
+﻿time,tag,model,variant,n_clips,clip_acc,n_windows,window_acc,macro_f1,recall,note
+2026-12-11 22:26,mlp_improved,mlp,improved,7,0.2857,416,0.2428,0.2187,guard=0.119;kick=0.122;punch=0.532,baseline
+2026-12-11 23:19,mlp_improved_norm,mlp,improved,7,0.2857,416,0.3534,0.1976,guard=0.808;kick=0.035;punch=0.000,baseline
+2026-12-11 23:22,gru_improved_norm_cw,gru,improved,7,0.1429,416,0.2404,0.192,guard=0.023;kick=0.165;punch=0.621,baseline
+2026-12-11 23:22,cnn_improved_norm_cw,cnn,improved,7,0.4286,416,0.4231,0.2013,guard=0.994;kick=0.000;punch=0.000,baseline
+2026-12-12 0:14,cnn_improved_norm_cw,cnn,improved,7,0.4286,416,0.4231,0.2013,guard=0.994;kick=0.000;punch=0.000,회전 정규화는 val 붕괴(각도가 클래스 단서) -> 크기만 정규화
+2026-12-12 0:17,mlp_improved_scale,mlp,improved,7,0.1429,416,0.3221,0.2532,guard=0.610;kick=0.087;punch=0.129,각도 편향 의심 -> 크기만 정규화(회전 제외)
+2026-12-12 0:22,mlp_improved_scale_cw,mlp,improved,7,0.2857,416,0.2981,0.2594,guard=0.401;kick=0.070;punch=0.363,"guard 윈도우 62개로 부족, guard recall 낮음 -> 클래스 가중치"
+2026-12-12 0:23,gru_improved_scale_cw,gru,improved,7,0.1429,416,0.2188,0.192,guard=0.164;kick=0.043;punch=0.460,MLP가 윈도우를 평탄화해 시간 순서 정보 약함 -> GRU
+2026-12-12 0:24,gru_raw_scale_cw,gru,raw,7,0.2857,416,0.3221,0.2513,guard=0.565;kick=0.035;punch=0.242,후처리 효과 확인 -> raw 입력
+2026-12-12 0:34,mlp_improved_scale_spd_cw,mlp,improved,7,0.1429,416,0.2957,0.2383,guard=0.294;kick=0.009;punch=0.565,"test가 train보다 2~5배 느리고 kick recall 낮음 -> train을 0.7배, 0.5배 느리게 증강"
+2026-12-12 1:46,mlp_improved_scale_cw,mlp,improved,7,0.2857,416,0.2981,0.2594,guard=0.401;kick=0.070;punch=0.363,baseline
